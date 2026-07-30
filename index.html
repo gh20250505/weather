@@ -10,7 +10,7 @@
       --card-bg: #1e1e1e;         /* 카드 다크 그레이 */
       --border-color: #2c2c2c;    /* 테두리 색상 */
       --text-main: #ffffff;       /* 메인 흰색 글씨 */
-      --text-sub: #aaaaaa;        /* 서브 회색 글씨 */
+      --text-sub: #8e8e93;        /* 서브 회색 글씨 */
       
       /* 상태 뱃지 색상 */
       --good-color: #81c784;
@@ -25,7 +25,6 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* 좌측 상단 배치 및 여백 축소 */
     body {
       background-color: var(--bg-color);
       color: var(--text-main);
@@ -33,75 +32,82 @@
       justify-content: flex-start;
       align-items: flex-start;
       min-height: 100vh;
-      padding: 0.5rem;             /* 1rem -> 0.5rem 절반 축소 */
+      padding: 0.5rem;
     }
 
-    /* 위젯 전체 크기 50% 수준 축소 */
     .weather-bar {
-      width: fit-content;          /* 내용물에 맞춰 너비 축소 */
-      max-width: 480px;            /* 900px -> 480px 축소 */
+      width: fit-content;
+      max-width: 600px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
-      border-radius: 8px;          /* 라운딩 축소 */
-      padding: 0.5rem 0.75rem;     /* 내부 여백 절반 축소 */
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .header-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.4rem;       /* 간격 축소 */
-      padding-bottom: 0.3rem;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .header-line h1 {
-      font-size: 0.75rem;          /* 폰트 축소 */
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    .header-line span {
-      font-size: 0.65rem;          /* 폰트 축소 */
-      color: var(--text-sub);
-    }
-
-    /* 한 줄 가로 배치 간격 줄임 */
+    /* 모든 요소를 한 줄로 가로 배치 */
     .metrics-container {
       display: flex;
-      flex-wrap: nowrap;           /* 한 줄 유지 강화 */
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 0.5rem;                 /* 0.8rem -> 0.5rem 축소 */
+      gap: 0.6rem;
     }
 
+    /* 🔥 타이틀 영역: 경기도, 실시간 날씨 동일 폰트/색상 + 시간 하단 배치 */
+    .title-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 0.6rem;
+      border-right: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    /* 1줄(경기도) & 2줄(실시간 날씨) 폰트 스타일 동일 적용 */
+    .title-line1,
+    .title-line2 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffffff;             /* 흰색 통일 */
+      line-height: 1.25;
+    }
+
+    /* 3줄: 업데이트 시간 (실시간 날씨 밑으로 이동) */
+    .update-time-text {
+      font-size: 0.52rem;
+      color: var(--text-sub);
+      line-height: 1.2;
+      margin-top: 0.1rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 수치 데이터 아이템 */
     .metric-item {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       min-width: fit-content;
-      padding: 0 0.2rem;
     }
 
     .metric-label {
-      font-size: 0.6rem;           /* 폰트 축소 */
+      font-size: 0.58rem;
       color: var(--text-sub);
-      margin-bottom: 0.1rem;
+      margin-bottom: 0.05rem;
     }
 
     .metric-value {
-      font-size: 0.85rem;          /* 1.15rem -> 0.85rem 축소 */
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
     }
 
     .badge {
-      font-size: 0.55rem;          /* 뱃지 크기 축소 */
+      font-size: 0.52rem;
       font-weight: 600;
-      padding: 0.05rem 0.3rem;
+      padding: 0.05rem 0.25rem;
       border-radius: 3px;
-      margin-top: 0.1rem;
+      margin-top: 0.05rem;
       white-space: nowrap;
     }
 
@@ -109,12 +115,19 @@
     .badge-rain { background: rgba(33, 150, 243, 0.2); color: var(--rain-color); }
     .badge-moderate { background: rgba(255, 152, 0, 0.2); color: var(--warn-color); }
 
-    /* 화면이 좁을 때 대응 */
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .metrics-container {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(4, 1fr);
         gap: 0.4rem;
+      }
+      .title-item {
+        grid-column: span 4;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-right: 0;
+        padding-bottom: 0.3rem;
+        margin-bottom: 0.2rem;
       }
     }
   </style>
@@ -122,49 +135,57 @@
 <body>
 
   <div class="weather-bar">
-    <div class="header-line">
-      <h1>🌤️ 경기도 실시간 날씨</h1>
-      <span id="update-time">동기화 중...</span>
-    </div>
-
-    <!-- 가로 한 줄 정보 영역 (미니 사이즈) -->
     <div class="metrics-container">
+      
+      <!-- 1. 맨 왼쪽 타이틀 (3줄 구성: 경기도 / 실시간 날씨 / 시간) -->
+      <div class="title-item">
+        <div class="title-line1">🌤️ 경기도</div>
+        <div class="title-line2">실시간 날씨</div>
+        <div class="update-time-text" id="update-time">--:--</div>
+      </div>
+
+      <!-- 2. 기온 -->
       <div class="metric-item">
         <span class="metric-label">기온</span>
         <span class="metric-value" id="temp">--°C</span>
       </div>
 
+      <!-- 3. 강우량 -->
       <div class="metric-item">
         <span class="metric-label">강우량</span>
         <span class="metric-value" id="rainfall">-- mm</span>
         <span class="badge badge-rain" id="rain-status">측정 중</span>
       </div>
 
+      <!-- 4. 미세먼지 -->
       <div class="metric-item">
         <span class="metric-label">미세먼지</span>
         <span class="metric-value" id="dust">-- ㎍/㎥</span>
         <span class="badge badge-good" id="dust-status">측정 중</span>
       </div>
 
+      <!-- 5. 초미세먼지 -->
       <div class="metric-item">
-        <span class="metric-label">초미세먼지</span>
+        <span class="metric-label">초미세</span>
         <span class="metric-value" id="fine-dust">-- ㎍/㎥</span>
       </div>
 
+      <!-- 6. 습도 -->
       <div class="metric-item">
         <span class="metric-label">습도</span>
         <span class="metric-value" id="humidity">-- %</span>
       </div>
 
+      <!-- 7. 풍속 -->
       <div class="metric-item">
         <span class="metric-label">풍속</span>
         <span class="metric-value" id="wind">-- m/s</span>
       </div>
+
     </div>
   </div>
 
   <script>
-    // 경기도 대표 좌표 (수원 기준: 위도 37.2635, 경도 127.0286)
     const LAT = 37.2635;
     const LON = 127.0286;
 
@@ -180,7 +201,6 @@
         const currentW = weatherData.current;
         const currentA = airData.current;
 
-        // 수치 입력
         document.getElementById('temp').innerText = `${currentW.temperature_2m.toFixed(1)}°C`;
         document.getElementById('rainfall').innerText = `${currentW.precipitation.toFixed(1)} mm`;
         document.getElementById('humidity').innerText = `${currentW.relative_humidity_2m}%`;
@@ -188,7 +208,6 @@
         document.getElementById('dust').innerText = `${Math.round(currentA.pm10)} ㎍/㎥`;
         document.getElementById('fine-dust').innerText = `${Math.round(currentA.pm2_5)} ㎍/㎥`;
 
-        // 뱃지 상태 업데이트
         updateRainStatus(currentW.precipitation);
         updateDustStatus(currentA.pm10);
 
