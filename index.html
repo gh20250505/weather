@@ -37,7 +37,7 @@
 
     .weather-bar {
       width: fit-content;
-      max-width: 600px;
+      max-width: 900px;
       background: var(--card-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
@@ -53,7 +53,7 @@
       gap: 0.6rem;
     }
 
-    /* 🔥 타이틀 영역: 경기도, 실시간 날씨 동일 폰트/색상 + 시간 하단 배치 */
+    /* 타이틀 영역 (3줄: 경기도 / 실시간 날씨 / 시간) */
     .title-item {
       display: flex;
       flex-direction: column;
@@ -63,16 +63,14 @@
       white-space: nowrap;
     }
 
-    /* 1줄(경기도) & 2줄(실시간 날씨) 폰트 스타일 동일 적용 */
     .title-line1,
     .title-line2 {
       font-size: 0.68rem;
       font-weight: 700;
-      color: #ffffff;             /* 흰색 통일 */
+      color: #ffffff;
       line-height: 1.25;
     }
 
-    /* 3줄: 업데이트 시간 (실시간 날씨 밑으로 이동) */
     .update-time-text {
       font-size: 0.52rem;
       color: var(--text-sub);
@@ -81,7 +79,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 수치 데이터 아이템 */
+    /* 기본 수치 데이터 아이템 */
     .metric-item {
       display: flex;
       flex-direction: column;
@@ -89,10 +87,29 @@
       min-width: fit-content;
     }
 
+    /* 라벨과 뱃지를 가로 배치하기 위한 컨테이너 */
+    .label-row {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.05rem;
+    }
+
+    /* 기온, 강우량, 미세먼지: 넓은 폭 유지 */
+    .metric-wide {
+      min-width: 100px;
+      padding: 0 0.4rem;
+    }
+
+    /* 초미세먼지, 습도, 풍속 */
+    .metric-narrow {
+      min-width: 65px;
+      padding: 0 0.2rem;
+    }
+
     .metric-label {
       font-size: 0.58rem;
       color: var(--text-sub);
-      margin-bottom: 0.05rem;
     }
 
     .metric-value {
@@ -102,13 +119,14 @@
       white-space: nowrap;
     }
 
+    /* 뱃지 스타일 조정 */
     .badge {
-      font-size: 0.52rem;
+      font-size: 0.5rem;
       font-weight: 600;
       padding: 0.05rem 0.25rem;
       border-radius: 3px;
-      margin-top: 0.05rem;
       white-space: nowrap;
+      line-height: 1;
     }
 
     .badge-good { background: rgba(76, 175, 80, 0.2); color: var(--good-color); }
@@ -129,6 +147,10 @@
         padding-bottom: 0.3rem;
         margin-bottom: 0.2rem;
       }
+      .metric-wide, .metric-narrow {
+        min-width: unset;
+        padding: 0;
+      }
     }
   </style>
 </head>
@@ -137,7 +159,7 @@
   <div class="weather-bar">
     <div class="metrics-container">
       
-      <!-- 1. 맨 왼쪽 타이틀 (3줄 구성: 경기도 / 실시간 날씨 / 시간) -->
+      <!-- 1. 타이틀 -->
       <div class="title-item">
         <div class="title-line1">🌤️ 경기도</div>
         <div class="title-line2">실시간 날씨</div>
@@ -145,40 +167,52 @@
       </div>
 
       <!-- 2. 기온 -->
-      <div class="metric-item">
-        <span class="metric-label">기온</span>
+      <div class="metric-item metric-wide">
+        <div class="label-row">
+          <span class="metric-label">기온</span>
+        </div>
         <span class="metric-value" id="temp">--°C</span>
       </div>
 
-      <!-- 3. 강우량 -->
-      <div class="metric-item">
-        <span class="metric-label">강우량</span>
+      <!-- 3. 강우량 (제목 우측에 뱃지 배치) -->
+      <div class="metric-item metric-wide">
+        <div class="label-row">
+          <span class="metric-label">강우량</span>
+          <span class="badge badge-rain" id="rain-status">측정 중</span>
+        </div>
         <span class="metric-value" id="rainfall">-- mm</span>
-        <span class="badge badge-rain" id="rain-status">측정 중</span>
       </div>
 
-      <!-- 4. 미세먼지 -->
-      <div class="metric-item">
-        <span class="metric-label">미세먼지</span>
+      <!-- 4. 미세먼지 (제목 우측에 뱃지 배치) -->
+      <div class="metric-item metric-wide">
+        <div class="label-row">
+          <span class="metric-label">미세먼지</span>
+          <span class="badge badge-good" id="dust-status">측정 중</span>
+        </div>
         <span class="metric-value" id="dust">-- ㎍/㎥</span>
-        <span class="badge badge-good" id="dust-status">측정 중</span>
       </div>
 
       <!-- 5. 초미세먼지 -->
-      <div class="metric-item">
-        <span class="metric-label">초미세</span>
+      <div class="metric-item metric-narrow">
+        <div class="label-row">
+          <span class="metric-label">초미세먼지</span>
+        </div>
         <span class="metric-value" id="fine-dust">-- ㎍/㎥</span>
       </div>
 
       <!-- 6. 습도 -->
-      <div class="metric-item">
-        <span class="metric-label">습도</span>
+      <div class="metric-item metric-narrow">
+        <div class="label-row">
+          <span class="metric-label">습도</span>
+        </div>
         <span class="metric-value" id="humidity">-- %</span>
       </div>
 
       <!-- 7. 풍속 -->
-      <div class="metric-item">
-        <span class="metric-label">풍속</span>
+      <div class="metric-item metric-narrow">
+        <div class="label-row">
+          <span class="metric-label">풍속</span>
+        </div>
         <span class="metric-value" id="wind">-- m/s</span>
       </div>
 
